@@ -1,0 +1,404 @@
+@use '../assets/styles/variables.scss' as variables;
+@use '../assets/styles/mixins.scss' as mixins;
+
+.profile-page {
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+	padding: variables.$spacing-xl 0;
+
+	&__container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 variables.$spacing-lg;
+	}
+
+	&__header {
+		text-align: center;
+		margin-bottom: variables.$spacing-xl;
+		padding: variables.$spacing-xl 0;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__title {
+		margin: 0 0 variables.$spacing-md 0;
+		color: variables.$dark-color;
+		font-size: 40px;
+		font-weight: 700;
+		background: linear-gradient(135deg, variables.$primary-color, #2980b9);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	}
+
+	&__subtitle {
+		margin: 0;
+		color: #666;
+		font-size: 18px;
+		font-weight: 500;
+		max-width: 600px;
+		margin: 0 auto;
+		line-height: 1.6;
+	}
+
+	&__loading {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: variables.$spacing-xl;
+		gap: variables.$spacing-lg;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__loading-spinner {
+		width: 50px;
+		height: 50px;
+		border: 5px solid rgba(52, 152, 219, 0.2);
+		border-top: 5px solid variables.$primary-color;
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+	}
+
+	&__loading-text {
+		margin: 0;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 18px;
+		text-align: center;
+	}
+
+	&__content {
+		margin-top: variables.$spacing-xl;
+	}
+
+	&__main-layout {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: variables.$spacing-xl;
+	}
+
+	&__card {
+		@include mixins.card-base;
+		padding: variables.$spacing-xl;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		position: relative;
+		overflow: hidden;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 4px;
+			background: linear-gradient(90deg, variables.$primary-color, #2980b9);
+		}
+	}
+
+	&__card-header {
+		margin-bottom: variables.$spacing-lg;
+		padding-bottom: variables.$spacing-md;
+		border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+	}
+
+	&__card-title {
+		margin: 0;
+		color: variables.$dark-color;
+		font-weight: 600;
+	}
+
+	&__form {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-lg;
+	}
+
+	&__form-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: variables.$spacing-lg;
+	}
+
+	&__form-group {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xs;
+	}
+
+	&__label {
+		font-weight: 600;
+		color: variables.$dark-color;
+		font-size: 0.9px;
+	}
+
+	&__input {
+		padding: variables.$spacing-md;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		border-radius: variables.$border-radius-md;
+		background: white;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 15px;
+		transition: all 0.3s ease;
+
+		&:hover {
+			border-color: variables.$primary-color;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+		}
+
+		&:focus {
+			outline: none;
+			border-color: variables.$primary-color;
+			box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+		}
+
+		&--disabled {
+			background: #f8f9fa;
+			color: #666;
+			cursor: not-allowed;
+			border-color: rgba(0, 0, 0, 0.1);
+
+			&:hover {
+				transform: none;
+				box-shadow: none;
+			}
+		}
+
+		&::placeholder {
+			color: #999;
+			font-style: italic;
+		}
+	}
+
+	&__field-note {
+		font-size: 0.8px;
+		color: #666;
+		font-style: italic;
+		margin-top: variables.$spacing-xs;
+	}
+
+	&__form-actions {
+		display: flex;
+		gap: variables.$spacing-md;
+		justify-content: center;
+		margin-top: variables.$spacing-lg;
+		padding-top: variables.$spacing-lg;
+		border-top: 2px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__btn {
+		@include mixins.button-base;
+		padding: variables.$spacing-md variables.$spacing-lg;
+		font-weight: 600;
+		font-size: 15px;
+		border-radius: variables.$border-radius-md;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		border: 2px solid transparent;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: variables.$spacing-sm;
+		min-width: 160px;
+
+		&:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+			transform: none !important;
+		}
+
+		&--primary {
+			@include mixins.button-primary;
+		}
+
+		&--outline {
+			@include mixins.button-outline;
+		}
+	}
+
+	&__btn-icon {
+		font-size: 16px;
+	}
+
+	&__btn-spinner {
+		width: 16px;
+		height: 16px;
+		border: 2px solid rgba(255, 255, 255, 0.3);
+		border-top: 2px solid white;
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+	}
+
+	&__stats-content {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-lg;
+	}
+
+	&__stat-item {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: variables.$spacing-md;
+		background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+		border-radius: variables.$border-radius-md;
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		transition: all 0.3s ease;
+
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+	}
+
+	&__stat-label {
+		font-weight: 600;
+		font-size: 12px;
+		color: variables.$dark-color;
+	}
+
+	&__stat-value {
+		font-weight: 500;
+		color: variables.$primary-color;
+	}
+
+	&__stat-badge {
+		padding: 5px 10px;
+		border-radius: variables.$border-radius-sm;
+		font-size: 10px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+
+		&--active {
+			background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+			color: variables.$success-color;
+			border: 1px solid rgba(46, 204, 113, 0.2);
+		}
+	}
+
+	// Анимации
+	@keyframes spin {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+
+	// Responsive
+	@media (max-width: 768px) {
+		padding: variables.$spacing-lg 0;
+
+		&__container {
+			padding: 0 variables.$spacing-md;
+		}
+
+		&__title {
+			font-size: 32px;
+		}
+
+		&__subtitle {
+			font-size: 16px;
+		}
+
+		&__main-layout {
+			grid-template-columns: 1fr;
+		}
+
+		&__form-grid {
+			grid-template-columns: 1fr;
+		}
+
+		&__form-actions {
+			flex-direction: column;
+		}
+
+		&__btn {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 480px) {
+		padding: variables.$spacing-md 0;
+
+		&__container {
+			padding: 0 variables.$spacing-sm;
+		}
+
+		&__header {
+			padding: variables.$spacing-lg 0;
+		}
+
+		&__title {
+			font-size: 28px;
+		}
+
+		&__card {
+			padding: variables.$spacing-lg;
+		}
+
+		&__form-grid {
+			gap: variables.$spacing-md;
+		}
+
+		&__input {
+			padding: variables.$spacing-sm variables.$spacing-md;
+		}
+
+		&__stat-item {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: variables.$spacing-sm;
+		}
+	}
+
+	&__success-message {
+		display: flex;
+		align-items: center;
+		gap: variables.$spacing-sm;
+		padding: variables.$spacing-md variables.$spacing-lg;
+		background: linear-gradient(135deg, #d4edda, #c3e6cb);
+		border: 1px solid #c3e6cb;
+		border-radius: variables.$border-radius-md;
+		margin-bottom: variables.$spacing-lg;
+		box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15);
+		animation: slideInDown 0.3s ease-out;
+		max-width: 400px;
+		width: fit-content;
+	}
+
+	&__success-icon {
+		font-size: 19px;
+		color: #28a745;
+	}
+
+	&__success-text {
+		color: #155724;
+		font-weight: 500;
+		font-size: 15px;
+	}
+}
+
+@keyframes slideInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

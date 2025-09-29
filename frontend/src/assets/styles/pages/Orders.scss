@@ -1,0 +1,240 @@
+@use '../variables.scss' as variables;
+@use '../mixins.scss' as mixins;
+@use '../page-mixins.scss' as page-mixins;
+
+.orders-page {
+	@include page-mixins.page-base;
+}
+
+.page-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 3rem;
+	padding: variables.$spacing-xl;
+	background: white;
+	border-radius: variables.$border-radius-lg;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+	width: 100%;
+	min-width: 0;
+
+	h1 {
+		margin: 0;
+		color: variables.$dark-color;
+		font-size: 36px;
+		font-weight: 700;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		flex-shrink: 0;
+	}
+}
+
+.order-form-section,
+.orders-list-section {
+	margin-bottom: 3rem;
+}
+
+.card {
+	background: white;
+	border-radius: variables.$border-radius-lg;
+	box-shadow: $shadow-md;
+	overflow: hidden;
+
+	h2 {
+		margin: 0;
+		padding: variables.$spacing-xl variables.$spacing-xl variables.$spacing-md;
+		color: $dark-color;
+		font-size: 24px;
+		font-weight: 600;
+		border-bottom: 1px solid #f1f3f4;
+	}
+}
+
+.empty-state {
+	text-align: center;
+	padding: 3rem variables.$spacing-xl;
+	color: #666;
+	font-size: 18px;
+}
+
+.orders-table {
+	overflow-x: auto;
+	padding: 0 variables.$spacing-xl variables.$spacing-xl;
+	width: 100%;
+	max-width: 100%;
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: variables.$spacing-md;
+		background: white;
+		border-radius: variables.$border-radius-lg;
+		overflow: hidden;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+		min-width: 600px;
+
+		th,
+		td {
+			padding: 1.25rem variables.$spacing-md;
+			text-align: left;
+			border-bottom: 1px solid #f1f3f4;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			max-width: 200px;
+		}
+
+		th {
+			background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+			font-weight: 600;
+			color: variables.$dark-color;
+			font-size: 0.95rem;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		tbody tr {
+			transition: all 0.3s ease;
+
+			&:hover {
+				background: linear-gradient(135deg, #f8f9fa, #ffffff);
+				transform: translateY(-1px);
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			}
+
+			&:last-child td {
+				border-bottom: none;
+			}
+		}
+	}
+}
+
+// Модальное окно
+.modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+	backdrop-filter: blur(4px);
+	animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+	background: white;
+	max-width: 700px;
+	width: 90%;
+	max-height: 85vh;
+	overflow-y: auto;
+	border-radius: variables.$border-radius-lg;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+	animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: variables.$spacing-xl;
+	border-bottom: 1px solid #f1f3f4;
+	background: linear-gradient(135deg, #f8f9fa, #ffffff);
+
+	h3 {
+		margin: 0;
+		color: variables.$dark-color;
+		font-size: 24px;
+		font-weight: 600;
+	}
+
+	.close-btn {
+		background: none;
+		border: none;
+		font-size: 32px;
+		cursor: pointer;
+		color: #999;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+
+		&:hover {
+			color: variables.$danger-color;
+			background: #fef2f2;
+		}
+	}
+}
+
+.modal-body {
+	padding: variables.$spacing-xl;
+}
+
+.order-info {
+	margin-bottom: 2.5rem;
+	padding: variables.$spacing-lg;
+	background: #f8f9fa;
+	border-radius: $border-radius-lg;
+	border-left: 4px solid variables.$primary-color;
+
+	p {
+		margin: 0.75rem 0;
+		font-size: 16px;
+		color: variables.$dark-color;
+
+		strong {
+			color: variables.$primary-color;
+		}
+	}
+}
+
+.order-items {
+	h4 {
+		margin-bottom: variables.$spacing-lg;
+		color: variables.$dark-color;
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+}
+
+.items-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: variables.$spacing-md;
+	background: white;
+	border-radius: variables.$border-radius-lg;
+	overflow: hidden;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+	th,
+	td {
+		padding: 1.25rem variables.$spacing-md;
+		text-align: left;
+		border-bottom: 1px solid #f1f3f4;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 200px;
+	}
+
+	th {
+		background: linear-gradient(135deg, variables.$primary-color, #2980b9);
+		color: white;
+		font-weight: 600;
+		font-size: 15px;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+}
+
+// Responsive
+.orders-page {
+	@include page-mixins.page-responsive;
+}

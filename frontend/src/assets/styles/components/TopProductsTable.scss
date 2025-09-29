@@ -1,0 +1,249 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.top-products-container {
+	@include card-base;
+	padding: $spacing-xl;
+	margin-bottom: 2rem;
+
+	.table-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 2rem;
+		border-bottom: 2px solid #f1f3f4;
+		padding-bottom: $spacing-md;
+
+		h3 {
+			margin: 0;
+			color: $dark-color;
+			font-size: 24px;
+			font-weight: 600;
+		}
+
+		.table-controls {
+			display: flex;
+			gap: $spacing-md;
+			align-items: center;
+
+			.limit-select {
+				@include form-input;
+				padding: $spacing-sm $spacing-md;
+				font-size: 15px;
+				cursor: pointer;
+			}
+
+			.btn-export {
+				@include button-success;
+				padding: $spacing-sm $spacing-md;
+				font-size: 15px;
+			}
+		}
+	}
+
+	.table-wrapper {
+		overflow-x: auto;
+		border-radius: $border-radius-lg;
+		border: 1px solid #e9ecef;
+	}
+
+	.top-products-table {
+		@include table-base;
+		min-width: 600px;
+
+		.product-row {
+			transition: all 0.3s ease;
+
+			&:hover {
+				background: linear-gradient(135deg, #f8f9fa, #ffffff);
+				transform: translateY(-1px);
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			}
+
+			&:last-child td {
+				border-bottom: none;
+			}
+		}
+
+		.rank-cell {
+			text-align: center;
+			width: 80px;
+
+			.rank-badge {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 30px;
+				height: 30px;
+				border-radius: 50%;
+				font-weight: bold;
+				font-size: 15px;
+				color: white;
+
+				&.gold {
+					background: linear-gradient(135deg, #ffd700, #ffed4e);
+					color: #333;
+					box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+				}
+
+				&.silver {
+					background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+					color: #333;
+					box-shadow: 0 2px 8px rgba(192, 192, 192, 0.3);
+				}
+
+				&.bronze {
+					background: linear-gradient(135deg, #cd7f32, #daa520);
+					color: white;
+					box-shadow: 0 2px 8px rgba(205, 127, 50, 0.3);
+				}
+
+				&.default {
+					background: linear-gradient(135deg, #6c757d, #495057);
+					color: white;
+					box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+				}
+			}
+		}
+
+		.product-cell {
+			.product-info {
+				.product-name {
+					font-weight: 600;
+					color: $dark-color;
+					font-size: 16px;
+					margin-bottom: 0.25rem;
+				}
+
+				.product-description {
+					font-size: 0.85rem;
+					color: #666;
+					line-height: 1.4;
+				}
+			}
+		}
+
+		.category-cell {
+			.category-badge {
+				display: inline-block;
+				padding: 0.25rem 0.75rem;
+				background: linear-gradient(135deg, $primary-color, #2980b9);
+				color: white;
+				border-radius: 20px;
+				font-size: 14px;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
+			}
+		}
+
+		.quantity-cell {
+			text-align: center;
+
+			.quantity-value {
+				font-weight: bold;
+				color: $primary-color;
+				font-size: 18px;
+			}
+		}
+
+		.revenue-cell {
+			text-align: right;
+
+			.revenue-value {
+				font-weight: bold;
+				color: $success-color;
+				font-size: 18px;
+			}
+		}
+
+		.price-cell {
+			text-align: right;
+
+			.price-value {
+				font-weight: 600;
+				color: $dark-color;
+				font-size: 16px;
+			}
+		}
+	}
+}
+
+// Responsive
+@media (max-width: 768px) {
+	.top-products-container {
+		padding: $spacing-lg;
+
+		.table-header {
+			flex-direction: column;
+			gap: $spacing-md;
+			align-items: stretch;
+
+			h3 {
+				font-size: 1.25rem;
+				text-align: center;
+			}
+
+			.table-controls {
+				justify-content: center;
+			}
+		}
+
+		.top-products-table {
+			font-size: 0.85rem;
+
+			th,
+			td {
+				padding: 0.75rem 0.5rem;
+			}
+
+			.product-cell {
+				.product-info {
+					.product-name {
+						font-size: 15px;
+					}
+
+					.product-description {
+						font-size: 14px;
+					}
+				}
+			}
+		}
+	}
+}
+
+@media (max-width: 480px) {
+	.top-products-container {
+		padding: $spacing-md;
+
+		.table-header {
+			h3 {
+				font-size: 18px;
+			}
+
+			.table-controls {
+				flex-direction: column;
+				gap: $spacing-sm;
+			}
+		}
+
+		.top-products-table {
+			font-size: 14px;
+
+			th,
+			td {
+				padding: $spacing-sm 0.25rem;
+			}
+
+			.rank-cell {
+				width: 60px;
+
+				.rank-badge {
+					width: 25px;
+					height: 25px;
+					font-size: 14px;
+				}
+			}
+		}
+	}
+}

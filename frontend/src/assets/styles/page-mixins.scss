@@ -1,0 +1,181 @@
+// Оптимизированные миксины для страниц
+@import './variables.scss';
+
+// Миксин для страниц
+@mixin page-base {
+	padding: $spacing-xl 0;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+	width: 100%;
+	overflow-x: hidden;
+}
+
+// Миксин для контейнера
+@mixin container-base {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 $spacing-lg;
+	width: 100%;
+}
+
+// Миксин для заголовка страницы
+@mixin header-base {
+	text-align: center;
+	margin-bottom: $spacing-xl;
+	padding-bottom: $spacing-lg;
+	border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+// Миксин для заголовка
+@mixin title-base {
+	margin: 0 0 $spacing-sm 0;
+	color: $text-primary;
+	font-weight: 700;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Миксин для подзаголовка
+@mixin subtitle-base {
+	margin: 0;
+	color: $text-secondary;
+	font-weight: 500;
+}
+
+// Миксин для состояния загрузки
+@mixin loading-base {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 400px;
+	gap: $spacing-lg;
+}
+
+// Миксин для спиннера загрузки
+@mixin spinner-base {
+	width: 40px;
+	height: 40px;
+	border: 4px solid rgba(13, 110, 253, 0.2);
+	border-top: 4px solid $primary-color;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+// Миксин для текста загрузки
+@mixin loading-text-base {
+	color: $text-secondary;
+	font-weight: 500;
+	text-align: center;
+}
+
+// Миксин для карточек статистики
+@mixin stat-card {
+	background: white;
+	padding: $spacing-xl;
+	border-radius: 16px;
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+	display: flex;
+	align-items: center;
+	gap: $spacing-lg;
+	border-left: 5px solid;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+
+	&:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+	}
+
+	.stat-icon {
+		font-size: 48px;
+		opacity: 0.8;
+	}
+
+	.stat-info {
+		flex: 1;
+
+		h3 {
+			margin: 0 0 $spacing-sm 0;
+			color: $dark-color;
+			font-size: $font-size-base;
+			font-weight: 600;
+		}
+
+		.stat-number {
+			font-size: 36px;
+			font-weight: bold;
+			margin: 0;
+			color: $primary-color;
+		}
+
+		.stat-label {
+			color: #666;
+			font-size: 0.875rem;
+		}
+	}
+}
+
+// Миксин для сетки статистики
+@mixin stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: $spacing-lg;
+	margin-bottom: 3rem;
+	width: 100%;
+	overflow-x: hidden;
+}
+
+// Responsive миксины для страниц
+@mixin page-responsive {
+	@media (max-width: 768px) {
+		.page-header {
+			margin-bottom: 2rem;
+
+			h1 {
+				font-size: 32px;
+			}
+		}
+
+		.stats-grid {
+			margin-bottom: 2rem;
+		}
+
+		.stat-card {
+			padding: $spacing-lg;
+
+			.stat-icon {
+				font-size: 36px;
+			}
+
+			.stat-info {
+				.stat-number {
+					font-size: 32px;
+				}
+			}
+		}
+	}
+
+	@media (max-width: 480px) {
+		.page-header h1 {
+			font-size: 1.75rem;
+		}
+
+		.stat-card {
+			padding: $spacing-md;
+			flex-direction: column;
+			text-align: center;
+
+			.stat-icon {
+				font-size: 32px;
+			}
+
+			.stat-info {
+				.stat-number {
+					font-size: 1.75rem;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,102 @@
+@use '../variables.scss' as variables;
+@use '../mixins.scss' as mixins;
+@use '../page-mixins.scss' as page-mixins;
+
+.dashboard {
+	@include page-mixins.page-base;
+}
+
+.page-header {
+	@include page-mixins.page-header;
+}
+
+.stats-grid {
+	@include page-mixins.stats-grid;
+}
+
+.stat-card {
+	@include page-mixins.stat-card;
+
+	&.primary {
+		border-left-color: variables.$primary-color;
+	}
+
+	&.success {
+		border-left-color: variables.$success-color;
+	}
+
+	&.warning {
+		border-left-color: variables.$warning-color;
+	}
+
+	&.info {
+		border-left-color: variables.$info-color;
+	}
+}
+
+.recent-orders-section {
+	background: white;
+	border-radius: 16px;
+	padding: variables.$spacing-xl;
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+	margin-bottom: variables.$spacing-xl;
+	width: 100%;
+	overflow-x: hidden;
+
+	.view-all-link {
+		color: variables.$primary-color;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 15px;
+		transition: color 0.3s ease;
+		flex-shrink: 0;
+		margin-left: variables.$spacing-md;
+
+		&:hover {
+			color: #2980b9;
+		}
+	}
+
+	.orders-list {
+		.order-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: variables.$spacing-md;
+			border-bottom: 1px solid #f1f3f4;
+			transition: background-color 0.3s ease;
+
+			&:last-child {
+				border-bottom: none;
+			}
+
+			&:hover {
+				background-color: #f8f9fa;
+			}
+
+			.order-info {
+				.order-id {
+					font-weight: 600;
+					color: variables.$dark-color;
+					margin-bottom: 0.25rem;
+				}
+
+				.order-date {
+					font-size: 0.875rem;
+					color: #666;
+				}
+			}
+
+			.order-amount {
+				font-weight: bold;
+				color: variables.$primary-color;
+				font-size: 18px;
+			}
+		}
+	}
+}
+
+// Responsive
+.dashboard {
+	@include page-mixins.page-responsive;
+}

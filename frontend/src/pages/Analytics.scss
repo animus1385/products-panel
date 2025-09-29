@@ -1,0 +1,672 @@
+@use '../assets/styles/variables.scss' as variables;
+@use '../assets/styles/mixins.scss' as mixins;
+
+.analytics-page {
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+	padding: variables.$spacing-xl 0;
+
+	&__container {
+		max-width: 1400px;
+		margin: 0 auto;
+		padding: 0 variables.$spacing-lg;
+	}
+
+	&__header {
+		text-align: center;
+		margin-bottom: variables.$spacing-xl;
+		padding: variables.$spacing-xl 0;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__title {
+		margin: 0 0 variables.$spacing-md 0;
+		color: variables.$dark-color;
+		font-size: 40px;
+		font-weight: 700;
+		background: linear-gradient(135deg, variables.$primary-color, #2980b9);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	}
+
+	&__subtitle {
+		margin: 0;
+		color: #666;
+		font-size: 18px;
+		font-weight: 500;
+		max-width: 600px;
+		margin: 0 auto;
+		line-height: 1.6;
+	}
+
+	&__controls {
+		@include mixins.card-base;
+		padding: variables.$spacing-lg;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		margin-bottom: variables.$spacing-xl;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: variables.$spacing-lg;
+	}
+
+	&__filters {
+		display: flex;
+		gap: variables.$spacing-lg;
+		flex-wrap: wrap;
+	}
+
+	&__filter-group {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xs;
+	}
+
+	&__filter-label {
+		font-weight: 600;
+		color: variables.$dark-color;
+		font-size: 14px;
+	}
+
+	&__period-select,
+	&__date-input {
+		padding: variables.$spacing-sm variables.$spacing-md;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		border-radius: variables.$border-radius-md;
+		background: white;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 14px;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		min-width: 120px;
+
+		&:hover {
+			border-color: variables.$primary-color;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+		}
+
+		&:focus {
+			outline: none;
+			border-color: variables.$primary-color;
+			box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+		}
+	}
+
+	&__export-controls {
+		display: flex;
+		gap: variables.$spacing-md;
+		margin-left: variables.$spacing-md;
+	}
+
+	&__btn-export-all,
+	&__btn-refresh,
+	&__btn-export {
+		@include mixins.button-base;
+		padding: variables.$spacing-sm variables.$spacing-md;
+		font-weight: 600;
+		font-size: 14px;
+		border-radius: variables.$border-radius-md;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		border: 2px solid transparent;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: variables.$spacing-sm;
+
+		&:hover:not(:disabled) {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		&:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+			transform: none !important;
+		}
+	}
+
+	&__btn-export-all,
+	&__btn-export {
+		@include mixins.button-outline;
+	}
+
+	&__btn-refresh {
+		@include mixins.button-secondary;
+	}
+
+	&__loading {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: variables.$spacing-xl;
+		gap: variables.$spacing-lg;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__loading-spinner {
+		width: 50px;
+		height: 50px;
+		border: 5px solid rgba(52, 152, 219, 0.2);
+		border-top: 5px solid variables.$primary-color;
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+	}
+
+	&__loading-text {
+		margin: 0;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 18px;
+		text-align: center;
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xl;
+	}
+
+	&__stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: variables.$spacing-lg;
+	}
+
+	&__stat-card {
+		@include mixins.card-base;
+		padding: variables.$spacing-xl;
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		display: flex;
+		align-items: center;
+		gap: variables.$spacing-lg;
+		transition: all 0.3s ease;
+		position: relative;
+		overflow: hidden;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 4px;
+			background: linear-gradient(90deg, variables.$primary-color, #2980b9);
+		}
+
+		&:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+		}
+
+		&--primary {
+			background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+			border-color: rgba(52, 152, 219, 0.2);
+
+			&::before {
+				background: linear-gradient(90deg, variables.$primary-color, #2980b9);
+			}
+		}
+
+		&--success {
+			background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+			border-color: rgba(46, 204, 113, 0.2);
+
+			&::before {
+				background: linear-gradient(90deg, variables.$success-color, #27ae60);
+			}
+		}
+
+		&--warning {
+			background: linear-gradient(135deg, #fff8e1, #ffecb3);
+			border-color: rgba(241, 196, 15, 0.2);
+
+			&::before {
+				background: linear-gradient(90deg, variables.$warning-color, #f39c12);
+			}
+		}
+
+		&--info {
+			background: linear-gradient(135deg, #e1f5fe, #b3e5fc);
+			border-color: rgba(52, 152, 219, 0.2);
+
+			&::before {
+				background: linear-gradient(90deg, #17a2b8, #138496);
+			}
+		}
+	}
+
+	&__stat-icon {
+		font-size: 40px;
+		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+		flex-shrink: 0;
+	}
+
+	&__stat-info {
+		flex: 1;
+	}
+
+	&__stat-title {
+		margin: 0 0 variables.$spacing-sm 0;
+		color: variables.$dark-color;
+		font-size: 18px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+
+	&__stat-number {
+		margin: 0 0 variables.$spacing-xs 0;
+		color: variables.$dark-color;
+		font-size: 32px;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	&__stat-label {
+		color: #666;
+		font-size: 18px;
+		font-weight: 500;
+	}
+
+	&__charts {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: variables.$spacing-xl;
+	}
+
+	&__chart-container {
+		@include mixins.card-base;
+		padding: variables.$spacing-xl;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__chart-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: variables.$spacing-lg;
+		padding-bottom: variables.$spacing-md;
+		border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+		flex-wrap: wrap;
+		gap: variables.$spacing-md;
+	}
+
+	&__chart-title {
+		margin: 0;
+		color: variables.$dark-color;
+		font-size: 1.25px;
+		font-weight: 600;
+	}
+
+	&__chart-controls {
+		display: flex;
+		gap: variables.$spacing-sm;
+		flex-wrap: wrap;
+	}
+
+	&__period-btn {
+		padding: variables.$spacing-xs variables.$spacing-sm;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		border-radius: variables.$border-radius-sm;
+		background: white;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 12px;
+		cursor: pointer;
+		transition: all 0.3s ease;
+
+		&:hover {
+			border-color: variables.$primary-color;
+			transform: translateY(-1px);
+		}
+
+		&--active {
+			@include mixins.button-primary;
+			font-size: 0.8px;
+			padding: variables.$spacing-xs variables.$spacing-sm;
+		}
+	}
+
+	&__chart-content {
+		margin-top: variables.$spacing-lg;
+	}
+
+	&__orders-table {
+		@include mixins.card-base;
+		padding: variables.$spacing-xl;
+		background: linear-gradient(135deg, #ffffff, #f8f9fa);
+		border-radius: variables.$border-radius-lg;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: variables.$spacing-lg;
+		padding-bottom: variables.$spacing-md;
+		border-bottom: 2px solid rgba(52, 152, 219, 0.1);
+		flex-wrap: wrap;
+		gap: variables.$spacing-md;
+	}
+
+	&__section-title {
+		margin: 0;
+		color: variables.$dark-color;
+		font-size: 1.25px;
+		font-weight: 600;
+	}
+
+	&__table-controls {
+		display: flex;
+		gap: variables.$spacing-md;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	&__date-range {
+		display: flex;
+		align-items: center;
+		gap: variables.$spacing-sm;
+	}
+
+	&__date-separator {
+		color: #666;
+		font-weight: 500;
+	}
+
+	&__empty {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: variables.$spacing-xl;
+		background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+		border-radius: variables.$border-radius-md;
+		border: 2px dashed rgba(0, 0, 0, 0.1);
+	}
+
+	&__empty-text {
+		margin: 0;
+		color: #666;
+		font-weight: 500;
+		font-size: 16px;
+		text-align: center;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		background: white;
+		border-radius: variables.$border-radius-md;
+		overflow: hidden;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	}
+
+	&__thead {
+		background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+	}
+
+	&__tr {
+		border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__th {
+		padding: variables.$spacing-md variables.$spacing-lg;
+		text-align: left;
+		font-weight: 600;
+		color: variables.$dark-color;
+		font-size: 14px;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		border-right: 1px solid rgba(0, 0, 0, 0.05);
+
+		&:last-child {
+			border-right: none;
+		}
+	}
+
+	&__tbody {
+		background: white;
+	}
+
+	&__row {
+		border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		transition: all 0.3s ease;
+
+		&:hover {
+			background: linear-gradient(135deg, #f8f9fa, #ffffff);
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__td {
+		padding: variables.$spacing-md variables.$spacing-lg;
+		vertical-align: middle;
+		border-right: 1px solid rgba(0, 0, 0, 0.05);
+
+		&:last-child {
+			border-right: none;
+		}
+	}
+
+	&__order-id {
+		font-weight: 600;
+		color: variables.$primary-color;
+		font-family: 'Courier New', monospace;
+	}
+
+	&__order-amount {
+		font-weight: 700;
+		color: variables.$success-color;
+		font-size: 16px;
+	}
+
+	&__order-status {
+		display: inline-block;
+		padding: variables.$spacing-xs variables.$spacing-sm;
+		border-radius: variables.$border-radius-sm;
+		font-size: 0.8px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+
+		&--completed {
+			background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+			color: variables.$success-color;
+			border: 1px solid rgba(46, 204, 113, 0.2);
+		}
+
+		&--pending {
+			background: linear-gradient(135deg, #fff8e1, #ffecb3);
+			color: variables.$warning-color;
+			border: 1px solid rgba(241, 196, 15, 0.2);
+		}
+	}
+
+	@keyframes spin {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: variables.$spacing-lg 0;
+
+		&__container {
+			padding: 0 variables.$spacing-md;
+		}
+
+		&__title {
+			font-size: 32px;
+		}
+
+		&__subtitle {
+			font-size: 16px;
+		}
+
+		&__controls {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		&__filters {
+			justify-content: center;
+		}
+
+		&__export-controls {
+			justify-content: center;
+		}
+
+		&__stats {
+			grid-template-columns: 1fr;
+		}
+
+		&__chart-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		&__chart-controls {
+			width: 100%;
+			justify-content: center;
+		}
+
+		&__section-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		&__table-controls {
+			width: 100%;
+			justify-content: center;
+		}
+
+		&__date-range {
+			flex-direction: column;
+			gap: variables.$spacing-xs;
+		}
+	}
+
+	@media (max-width: 480px) {
+		padding: variables.$spacing-md 0;
+
+		&__container {
+			padding: 0 variables.$spacing-sm;
+		}
+
+		&__header {
+			padding: variables.$spacing-lg 0;
+		}
+
+		&__title {
+			font-size: 1.75px;
+		}
+
+		&__controls {
+			padding: variables.$spacing-md;
+		}
+
+		&__filters {
+			flex-direction: column;
+			gap: variables.$spacing-md;
+		}
+
+		&__filter-group {
+			width: 100%;
+		}
+
+		&__period-select,
+		&__date-input {
+			width: 100%;
+		}
+
+		&__export-controls {
+			flex-direction: column;
+		}
+
+		&__btn-export-all,
+		&__btn-refresh,
+		&__btn-export {
+			width: 100%;
+		}
+
+		&__stat-card {
+			padding: variables.$spacing-lg;
+		}
+
+		&__stat-icon {
+			font-size: 32px;
+		}
+
+		&__stat-number {
+			font-size: 1.75px;
+		}
+
+		&__chart-container,
+		&__orders-table {
+			padding: variables.$spacing-lg;
+		}
+
+		&__th,
+		&__td {
+			padding: variables.$spacing-sm;
+		}
+	}
+}
+
+// Стили для placeholder графика
+.analytics-page__chart-placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+	background: #f8f9fa;
+	border-radius: 8px;
+	border: 2px dashed #dee2e6;
+	min-height: 300px;
+	text-align: center;
+
+	.analytics-page__chart-text {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: #6c757d;
+		margin-bottom: 0.5rem;
+	}
+
+	.analytics-page__chart-subtext {
+		font-size: 1rem;
+		color: #adb5bd;
+		margin: 0;
+	}
+}

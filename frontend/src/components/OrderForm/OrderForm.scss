@@ -1,0 +1,370 @@
+@use '../../assets/styles/variables.scss' as variables;
+@use '../../assets/styles/mixins.scss' as mixins;
+
+.order-form {
+	@include mixins.card-base;
+	padding: variables.$spacing-xl;
+	background: linear-gradient(135deg, #ffffff, #f8f9fa);
+	border-radius: variables.$border-radius-lg;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+	border: 1px solid rgba(0, 0, 0, 0.05);
+	max-width: 800px;
+	margin: 0 auto;
+
+	&__group {
+		margin-bottom: variables.$spacing-lg;
+	}
+
+	&__label {
+		display: block;
+		font-weight: 600;
+		color: variables.$dark-color;
+		margin-bottom: variables.$spacing-sm;
+		font-size: 0.95rem;
+	}
+
+	&__select-wrapper {
+		position: relative;
+	}
+
+	&__select {
+		width: 100%;
+		padding: variables.$spacing-md;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		border-radius: variables.$border-radius-md;
+		background: white;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 0.95rem;
+		cursor: pointer;
+		transition: all 0.3s ease;
+
+		&:hover {
+			border-color: variables.$primary-color;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+		}
+
+		&:focus {
+			outline: none;
+			border-color: variables.$primary-color;
+			box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+		}
+
+		&--error {
+			border-color: variables.$danger-color;
+			box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+
+			&:hover {
+				border-color: variables.$danger-color;
+			}
+		}
+
+		option {
+			padding: variables.$spacing-sm;
+			background: white;
+			color: variables.$dark-color;
+		}
+	}
+
+	&__input {
+		width: 100%;
+		padding: variables.$spacing-md;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		border-radius: variables.$border-radius-md;
+		background: white;
+		color: variables.$dark-color;
+		font-weight: 500;
+		font-size: 0.95rem;
+		transition: all 0.3s ease;
+
+		&:hover {
+			border-color: variables.$primary-color;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+		}
+
+		&:focus {
+			outline: none;
+			border-color: variables.$primary-color;
+			box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+		}
+
+		&--error {
+			border-color: variables.$danger-color;
+			box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+
+			&:hover {
+				border-color: variables.$danger-color;
+			}
+		}
+
+		&::placeholder {
+			color: #999;
+			font-style: italic;
+		}
+	}
+
+	&__loading-indicator {
+		position: absolute;
+		right: variables.$spacing-md;
+		top: 50%;
+		transform: translateY(-50%);
+		color: variables.$primary-color;
+		font-size: 0.85rem;
+		font-weight: 500;
+	}
+
+	&__error-message {
+		display: block;
+		color: variables.$danger-color;
+		font-size: 0.85rem;
+		font-weight: 500;
+		margin-top: variables.$spacing-xs;
+		padding-left: variables.$spacing-sm;
+	}
+
+	&__items-section {
+		margin: variables.$spacing-xl 0;
+		padding: variables.$spacing-lg;
+		background: linear-gradient(135deg, #f8f9fa, #ffffff);
+		border-radius: variables.$border-radius-md;
+		border: 1px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__items-title {
+		margin: 0 0 variables.$spacing-lg 0;
+		color: variables.$dark-color;
+		font-size: 18px;
+		font-weight: 600;
+		display: flex;
+		align-items: center;
+		gap: variables.$spacing-sm;
+
+		&::before {
+			content: '📦';
+			font-size: 16px;
+		}
+	}
+
+	&__item-row {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr 1fr auto;
+		gap: variables.$spacing-md;
+		align-items: end;
+		padding: variables.$spacing-md;
+		background: white;
+		border-radius: variables.$border-radius-md;
+		border: 1px solid rgba(0, 0, 0, 0.05);
+		margin-bottom: variables.$spacing-md;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+		transition: all 0.3s ease;
+
+		&:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+		}
+	}
+
+	&__product-select {
+		position: relative;
+	}
+
+	&__quantity-input {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xs;
+	}
+
+	&__price-display {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xs;
+	}
+
+	&__price-value {
+		font-weight: 600;
+		color: variables.$success-color;
+		font-size: 16px;
+		padding: variables.$spacing-sm;
+		background: rgba(46, 204, 113, 0.1);
+		border-radius: variables.$border-radius-sm;
+		text-align: center;
+	}
+
+	&__total-display {
+		display: flex;
+		flex-direction: column;
+		gap: variables.$spacing-xs;
+	}
+
+	&__total-value {
+		font-weight: 700;
+		color: variables.$primary-color;
+		font-size: 18px;
+		padding: variables.$spacing-sm;
+		background: rgba(52, 152, 219, 0.1);
+		border-radius: variables.$border-radius-sm;
+		text-align: center;
+	}
+
+	&__item-actions {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	&__add-item-section {
+		text-align: center;
+		margin-top: variables.$spacing-lg;
+		padding-top: variables.$spacing-lg;
+		border-top: 2px solid rgba(52, 152, 219, 0.1);
+	}
+
+	&__summary {
+		margin: variables.$spacing-xl 0;
+		padding: variables.$spacing-lg;
+		background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
+		border-radius: variables.$border-radius-md;
+		border: 2px solid rgba(52, 152, 219, 0.2);
+		box-shadow: 0 4px 16px rgba(52, 152, 219, 0.1);
+	}
+
+	&__summary-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: variables.$spacing-sm;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__summary-label {
+		font-weight: 600;
+		color: variables.$dark-color;
+		font-size: 16px;
+	}
+
+	&__summary-value {
+		font-weight: 700;
+		color: variables.$primary-color;
+		font-size: 20px;
+		padding: variables.$spacing-sm variables.$spacing-md;
+		background: white;
+		border-radius: variables.$border-radius-sm;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	}
+
+	&__actions {
+		display: flex;
+		gap: variables.$spacing-md;
+		justify-content: center;
+		margin-top: variables.$spacing-xl;
+		padding-top: variables.$spacing-lg;
+		border-top: 2px solid rgba(0, 0, 0, 0.05);
+	}
+
+	&__btn {
+		@include mixins.button-base;
+		padding: variables.$spacing-md variables.$spacing-lg;
+		font-weight: 600;
+		font-size: 0.95rem;
+		border-radius: variables.$border-radius-md;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		border: 2px solid transparent;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: variables.$spacing-sm;
+		min-width: 140px;
+
+		&:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+			transform: none !important;
+		}
+
+		&--primary {
+			@include mixins.button-primary;
+		}
+
+		&--secondary {
+			@include mixins.button-secondary;
+		}
+
+		&--outline {
+			@include mixins.button-outline;
+		}
+
+		&--danger {
+			@include mixins.button-danger;
+		}
+
+		&--sm {
+			padding: variables.$spacing-sm variables.$spacing-md;
+			font-size: 0.85rem;
+			min-width: auto;
+		}
+	}
+
+	&__btn-icon {
+		font-size: 16px;
+	}
+
+	&__btn-spinner {
+		width: 16px;
+		height: 16px;
+		border: 2px solid rgba(255, 255, 255, 0.3);
+		border-top: 2px solid white;
+		border-radius: 50%;
+		animation: spin 1s linear infinite;
+	}
+
+	// Responsive
+	@media (max-width: 768px) {
+		padding: variables.$spacing-lg;
+
+		&__item-row {
+			grid-template-columns: 1fr;
+			gap: variables.$spacing-sm;
+		}
+
+		&__actions {
+			flex-direction: column;
+		}
+
+		&__btn {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 480px) {
+		padding: variables.$spacing-md;
+
+		&__items-section {
+			padding: variables.$spacing-md;
+		}
+
+		&__summary {
+			padding: variables.$spacing-md;
+		}
+
+		&__summary-row {
+			flex-direction: column;
+			gap: variables.$spacing-sm;
+			text-align: center;
+		}
+	}
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
